@@ -1,17 +1,44 @@
-// script.js
-document.addEventListener('DOMContentLoaded', function() {
-    var contactForm = document.getElementById('contactForm');
+// Gallery controls for the six-image water-pollution slideshow.
+(function () {
+    let slideIndex = 1;
 
-    contactForm.addEventListener('submit', function(event) {
-        event.preventDefault();
-        var name = document.getElementById('name').value;
-        var email = document.getElementById('email').value;
-        var message = document.getElementById('message').value;
+    function showSlides(index) {
+        const slides = document.getElementsByClassName("mySlides");
+        const thumbnails = document.getElementsByClassName("demo");
+        const caption = document.getElementById("caption");
 
-        // Here, you can perform form validation and submission to a server using Ajax or any backend technology.
-        // This example demonstrates the front-end form only.
-        
-        alert('Thank you, ' + name + '! Your message has been sent.');
-        contactForm.reset();
+        if (!slides.length) return;
+        if (index > slides.length) slideIndex = 1;
+        if (index < 1) slideIndex = slides.length;
+
+        for (let i = 0; i < slides.length; i += 1) {
+            slides[i].style.display = "none";
+        }
+        for (let i = 0; i < thumbnails.length; i += 1) {
+            thumbnails[i].classList.remove("active");
+        }
+
+        slides[slideIndex - 1].style.display = "block";
+        if (thumbnails[slideIndex - 1]) {
+            thumbnails[slideIndex - 1].classList.add("active");
+        }
+
+        if (caption) {
+            const image = slides[slideIndex - 1].querySelector("img");
+            caption.textContent = image ? image.alt : "";
+        }
+    }
+
+    // The existing HTML uses inline onclick handlers for these controls.
+    window.plusSlides = function (step) {
+        showSlides(slideIndex += step);
+    };
+
+    window.currentSlide = function (index) {
+        showSlides(slideIndex = index);
+    };
+
+    document.addEventListener("DOMContentLoaded", function () {
+        showSlides(slideIndex);
     });
-});
+})();
